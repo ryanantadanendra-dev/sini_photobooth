@@ -125,7 +125,7 @@ const Navbar = () => {
             <div className="nav-wrapper w-32 h-16">
                 <Link
                     href="/"
-                    className="relative block w-full h-full"
+                    className="relative block md:w-full md:h-full w-16 h-16"
                     aria-label="Go to homepage">
                     <Image
                         src={Logo ? Logo : ''}

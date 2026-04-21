@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Image1 from '../../../public/Assets/image1.jpg'
 import Image2 from '../../../public/Assets/hero4.jpg'
 import Image3 from '../../../public/Assets/Image1.jpg'
+import Image4 from '../../../public/Assets/hero.jpg'
 import TypesLayout from '@/components/TypesLayout'
 import BlogCards from '@/components/BlogCards'
 import Popup from '@/components/Popup'
@@ -195,32 +196,16 @@ const Home = async () => {
                     disimpan selamanya.
                 </p>
                 <StyledLink text="Order Now!" link="/types" />
-                <div className="relative mt-[400px] md:mt-80">
-                    {[
-                        {
-                            src: Image2,
-                            alt: 'Home Image 1',
-                            pos: 'left-0 md:left-32 lg:left-56',
-                        },
-                        {
-                            src: Image1,
-                            alt: 'Home Image 2',
-                            pos: 'right-0 md:right-32 lg:right-56',
-                        },
-                    ].map(({ src, alt, pos }) => (
-                        <figure
-                            key={alt}
-                            className={`absolute w-36 h-36 md:w-56 md:h-56 lg:w-96 lg:h-72 bottom-56 md:bottom-16 ${pos}`}>
-                            <Image
-                                src={src}
-                                alt={alt}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 33vw"
-                                className="object-cover"
-                            />
-                        </figure>
-                    ))}
-                </div>
+                <figure
+                    className={`relative w-[80vw] h-36 md:w-[70vw] md:h-56 lg:w-[79vw] lg:h-72 mt-5`}>
+                    <Image
+                        src={Image4}
+                        alt="Hero Image"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-top w-full h-full"
+                    />
+                </figure>
             </section>
 
             {/* Types */}
