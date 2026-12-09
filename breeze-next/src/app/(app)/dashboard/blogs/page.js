@@ -43,7 +43,7 @@ const BlogsPage = () => {
 
     const handleDelete = slug => {
         Swal.fire({
-            title: 'Are you sure to delete this Type?',
+            title: 'Are you sure to delete this Blog?',
             text: "You won't be able to revert this!",
             icon: 'warning',
             showCancelButton: true,
@@ -58,7 +58,7 @@ const BlogsPage = () => {
                     if (result) {
                         Swal.fire({
                             title: 'Deleted!',
-                            text: 'Your Type has been deleted.',
+                            text: 'Your Blog has been deleted.',
                             icon: 'success',
                         })
                         setIsOpen(false)

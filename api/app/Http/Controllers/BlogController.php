@@ -71,7 +71,7 @@ class BlogController extends Controller
 
             $slug = Str::slug($validatedData['title']);
 
-            if(Blog::where('title', $request->title)->exists()) {
+            if(Blog::where('title', $request->title)->where('slug', '!=', $slug)->exists()) {
                 return response()->json([
                     'success' => false,
                     'message' => "Title Already Used!"

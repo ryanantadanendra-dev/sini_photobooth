@@ -69,8 +69,10 @@ export const useBlog = () => {
         data.append('content', formData.content)
         data.append('_method', 'PUT')
 
+        let response
+
         try {
-            const response = await axios.post(
+            response = await axios.post(
                 `/api/dashboard/blogs/edit/${slug}`,
                 data,
                 {
