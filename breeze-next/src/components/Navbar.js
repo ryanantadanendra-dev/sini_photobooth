@@ -1,6 +1,6 @@
 'use client'
 
-import Logo from '../../public/assets/logo.png'
+import Logo from '../../public/Assets/logo.png'
 import Image from 'next/image'
 import { useIsMobile } from '@/hooks/isMobile'
 import Link from 'next/link'

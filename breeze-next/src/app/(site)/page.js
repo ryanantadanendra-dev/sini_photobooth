@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import Image1 from '../../../public/Assets/image1.jpg'
+import Image1 from '../../../public/Assets/Image1.jpg'
 import Image2 from '../../../public/Assets/hero4.jpg'
 import Image3 from '../../../public/Assets/Image1.jpg'
 import Image4 from '../../../public/Assets/hero.jpg'
