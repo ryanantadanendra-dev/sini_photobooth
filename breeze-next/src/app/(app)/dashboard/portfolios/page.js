@@ -30,8 +30,6 @@ const PortfoliosPage = () => {
 
             setIsOpen(false)
         } catch (error) {
-            console.error('Full error:', error) // ← add this
-
             Swal.fire({
                 icon: 'error',
                 title: 'Error',

@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useType } from '@/hooks/type'
 
-const Hamburger = ({ isOpen, setIsOpen, goToSection, slugify }) => {
+const Hamburger = ({ isOpen, setIsOpen, goToSection }) => {
     const [isHovered, setIsHovered] = useState(false)
     const [isExtended, setIsExtended] = useState(false)
     const { types } = useType()

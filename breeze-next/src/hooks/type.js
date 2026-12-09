@@ -9,11 +9,7 @@ export const useType = () => {
         await axios.get('/sanctum/csrf-cookie')
     }, [])
 
-    const {
-        data: types,
-        error,
-        mutate,
-    } = useSWR('/api/dashboard/types', () =>
+    const { data: types, mutate } = useSWR('/api/dashboard/types', () =>
         axios
             .get('/api/dashboard/types')
             .then(res => res.data)

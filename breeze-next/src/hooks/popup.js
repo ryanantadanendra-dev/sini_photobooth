@@ -4,11 +4,7 @@ import axios from '@/lib/axios'
 export const usePopup = () => {
     const csrf = () => axios.get('/sanctum/csrf-cookie')
 
-    const {
-        data: popup,
-        mutate,
-        error,
-    } = useSWR(
+    const { data: popup, mutate } = useSWR(
         'api/dashboard/popup',
         async () =>
             await axios

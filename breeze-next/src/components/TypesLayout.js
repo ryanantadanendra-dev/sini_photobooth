@@ -2,7 +2,6 @@
 
 import { useType } from '@/hooks/type'
 import Image from 'next/image'
-import Link from 'next/link'
 import StyledLink from './StyledLink'
 
 const TypesLayout = () => {
@@ -11,7 +10,7 @@ const TypesLayout = () => {
     return (
         <div>
             {types?.data.length > 0
-                ? types?.data?.map((type, index) => (
+                ? types?.data?.map(type => (
                       <section
                           key={type?.id}
                           className="w-full flex md:flex-row flex-col lg:gap-12 md:gap-12 md:px-12 lg:px-32 mt-20">

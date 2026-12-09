@@ -48,7 +48,8 @@ const IgVideo = ({ url, postUrl }) => {
                             textDecoration: 'none',
                             width: '100%',
                         }}
-                        target="_blank">
+                        target="_blank"
+                        rel="noreferrer">
                         {' '}
                         <div
                             style={{
@@ -260,7 +261,8 @@ const IgVideo = ({ url, postUrl }) => {
                                 lineHeight: '17px',
                                 textDecoration: 'none',
                             }}
-                            target="_blank">
+                            target="_blank"
+                            rel="noreferrer">
                             A post shared by Sini Photobooth| Jasa Photobooth
                             Murah Se Bali (@siniphotobooth)
                         </a>

@@ -8,7 +8,7 @@ const BlogCards = () => {
     const { blogs } = useBlog()
     const sorted = blogs?.data.sort((a, b) => b.created_at - a.created_at)
 
-    const displayData = sorted?.slice(0, 4).map((blog, index) => (
+    const displayData = sorted?.slice(0, 4).map(blog => (
         <div key={blog?.id} className="card">
             <div className="card-details">
                 <figure className="relative w-full md:h-40 h-28">

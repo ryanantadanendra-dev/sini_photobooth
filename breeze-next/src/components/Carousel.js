@@ -39,7 +39,6 @@ const EmblaCarousel = ({ options, datas }) => {
             <div className="embla__viewport w-full" ref={emblaRef}>
                 <div className="embla__container w-96 h-96">
                     {datas?.map((image, index) => {
-                        const isActive = index === selectedIndex
                         const isPriority = index === 0
 
                         return (

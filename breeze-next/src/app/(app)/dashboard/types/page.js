@@ -5,10 +5,9 @@ import Header from '../../Header'
 import Table from '@/components/Table'
 import Modal from '@/components/Modal'
 import Swal from 'sweetalert2'
-import { Milonga } from 'next/font/google'
 
 const TypesPage = () => {
-    const { types, add, deleteData, edit, deleteImage, addImage } = useType()
+    const { types, add, deleteData, deleteImage } = useType()
     const [isOpen, setIsOpen] = useState(false)
     const [formData, setFormData] = useState({
         name: '',
@@ -24,52 +23,6 @@ const TypesPage = () => {
             ...formData,
             [e.target.name]: e.target.value,
         })
-    }
-
-    const handleFilesChange = e => {
-        const files = Array.from(e.target.files)
-        const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/jpg']
-
-        const isValid = files.every(file => ALLOWED_TYPES.includes(file.type))
-
-        if (!isValid) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: 'File Must Be JPG, JPEG, Or PNG',
-            })
-
-            e.target.value = null
-
-            setFormData({
-                ...formData,
-                setupImages: [],
-            })
-        }
-
-        if (files?.some(file => file.size > 2 * 1024 * 1024)) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Oops...',
-                text: 'File Must Be Under 2mb',
-            })
-
-            e.target.value = null
-
-            setFormData({
-                ...formData,
-                image: null,
-            })
-        }
-
-        if (files) {
-            {
-                setFormData({
-                    ...formData,
-                    setupImages: files,
-                })
-            }
-        }
     }
 
     const handleFileChange = e => {

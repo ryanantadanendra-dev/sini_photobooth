@@ -4,11 +4,7 @@ import useSWR from 'swr'
 export const useBlog = () => {
     const csrf = () => axios.get('/sanctum/csrf-cookie')
 
-    const {
-        data: blogs,
-        error,
-        mutate,
-    } = useSWR(
+    const { data: blogs, mutate } = useSWR(
         '/api/dashboard/blogs',
         async () =>
             await axios
@@ -29,22 +25,14 @@ export const useBlog = () => {
         data.append('content', formData.content)
         data.append('image', formData.image)
 
-        try {
-            const response = await axios.post(
-                '/api/dashboard/blogs/add',
-                data,
-                {
-                    headers: {
-                        'Content-Type': 'multipart/form-data',
-                    },
-                },
-            )
+        const response = await axios.post('/api/dashboard/blogs/add', data, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        })
 
-            if (response.status === 201) mutate()
-            return response
-        } catch (error) {
-            throw error
-        }
+        if (response.status === 201) mutate()
+        return response
     }
 
     const deleteData = async slug => {
@@ -71,19 +59,11 @@ export const useBlog = () => {
 
         let response
 
-        try {
-            response = await axios.post(
-                `/api/dashboard/blogs/edit/${slug}`,
-                data,
-                {
-                    headers: {
-                        'Content-Type': 'multipart/form-data',
-                    },
-                },
-            )
-        } catch (error) {
-            throw error
-        }
+        response = await axios.post(`/api/dashboard/blogs/edit/${slug}`, data, {
+            headers: {
+                'Content-Type': 'multipart/form-data',
+            },
+        })
 
         if (response.status === 201) mutate()
 

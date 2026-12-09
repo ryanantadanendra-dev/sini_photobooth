@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Modal from './Modal'
 import { useState } from 'react'
 
-const PortfolioImage = ({ image, index, spanClass, responsiveClass }) => {
+const PortfolioImage = ({ image, index, responsiveClass }) => {
     const [isOpen, setIsOpen] = useState(false)
 
     return (

@@ -2,7 +2,6 @@
 
 import { useType } from '@/hooks/type'
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Swal from 'sweetalert2'
 import axios from '@/lib/axios'
 
@@ -17,7 +16,6 @@ const WAForm = () => {
     })
     const [loading, setLoading] = useState(false)
     const [error, setError] = useState('')
-    const router = useRouter()
 
     const handleChange = e => {
         setFormData({

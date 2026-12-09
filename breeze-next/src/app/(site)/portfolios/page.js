@@ -1,7 +1,6 @@
 import Hero from '@/components/Hero'
 import PortfolioImage from '@/components/PortfolioImage'
 import getPortfolios from '@/lib/getPortfolios'
-import Image from 'next/image'
 
 export const metadata = {
     title: 'Portofolio Jasa Kami - Oour Service Portfolios | Sini Photobooth',
@@ -58,11 +57,6 @@ const PortfoliosPage = async () => {
 
     const getSpanClass = index => SPAN_PATTERN[index % SPAN_PATTERN.length]
 
-    const getResponsiveSpan = index => {
-        const desktop = getSpanClass(index)
-        return `col-span-1 sm:col-span-1 md:${desktop.replace(' ', ' md:')} lg:${desktop.replace(' ', ' lg:')}`
-    }
-
     return (
         <>
             <header>
@@ -84,7 +78,7 @@ const PortfoliosPage = async () => {
                                 <PortfolioImage
                                     image={image}
                                     index={index}
-                                    spanClass={spanClass}
+                                    key={image?.id}
                                     responsiveClass={responsiveClass}
                                 />
                             )

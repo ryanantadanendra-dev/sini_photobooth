@@ -1,7 +1,5 @@
-import Link from 'next/link'
 import Hero from '@/components/Hero'
 import Image from 'next/image'
-import setupImg from '../../../../public/Assets/setup.jpg'
 import setupImg2 from '../../../../public/Assets/setup3.jpg'
 import Carousel from '@/components/Carousel'
 import Carousel1 from '../../../../public/Assets/carousel1.jpg'
@@ -110,8 +108,8 @@ const WhatYouGetPage = () => {
                         What You Will Get
                     </h2>
                     <div className="flex justify-center gap-3 flex-wrap mt-8 px-10">
-                        {datas.map((data, indec) => (
-                            <Card data={data} />
+                        {datas.map((data, index) => (
+                            <Card key={index} data={data} />
                         ))}
                     </div>
                 </section>

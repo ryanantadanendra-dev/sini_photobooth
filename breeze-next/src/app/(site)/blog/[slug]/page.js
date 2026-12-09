@@ -27,7 +27,6 @@ export async function generateMetadata({ params }) {
                     alt: blog?.title,
                 },
             ],
-            type: 'article',
         },
         twitter: {
             card: 'summary_large_image',

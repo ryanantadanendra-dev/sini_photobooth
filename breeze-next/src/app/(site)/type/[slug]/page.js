@@ -1,7 +1,6 @@
 import CTA from '@/components/CTA'
 import getTypes from '@/lib/getType'
 import Image from 'next/image'
-import YouTubeFacade from '@/components/YoutubeFascade'
 import { notFound } from 'next/navigation'
 import IgVideo from '@/components/IgVIdeo'
 
@@ -57,7 +56,6 @@ const ServicePage = async ({ params }) => {
         'md:col-span-1 md:row-span-1',
         'col-span-2 md:row-span-1',
     ]
-    const getSpanClass = index => SPAN_PATTERN[index % SPAN_PATTERN.length]
 
     return (
         <>

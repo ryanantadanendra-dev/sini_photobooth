@@ -4,17 +4,15 @@ import useSWR from 'swr'
 export const usePortfolio = () => {
     const csrf = () => axios.get('/sanctum/csrf-cookie')
 
-    const {
-        data: portfolios,
-        mutate,
-        error,
-    } = useSWR('api/dashboard/portfolios', () =>
-        axios
-            .get('api/dashboard/portfolios')
-            .then(res => res.data)
-            .catch(error => {
-                if (error.response.status !== 409) throw error
-            }),
+    const { data: portfolios, mutate } = useSWR(
+        'api/dashboard/portfolios',
+        () =>
+            axios
+                .get('api/dashboard/portfolios')
+                .then(res => res.data)
+                .catch(error => {
+                    if (error.response.status !== 409) throw error
+                }),
     )
 
     const add = async formData => {

@@ -46,8 +46,8 @@ export const metadata = {
 
 const Card = ({ data, index }) => {
     return (
-        <div class="card" key={index}>
-            <div class="card-details">
+        <div className="card" key={index}>
+            <div className="card-details">
                 <figure className="relative w-full md:h-40 h-28">
                     <Image
                         src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${data?.image}`}
@@ -59,12 +59,12 @@ const Card = ({ data, index }) => {
                         style={{ borderRadius: '18px' }}
                     />
                 </figure>
-                <p class="text-title  text-lg md:text-[1.5em] line-clamp-2 px-2 mt-2">
+                <p className="text-title  text-lg md:text-[1.5em] line-clamp-2 px-2 mt-2">
                     {data?.title}
                 </p>
-                <p class="text-body line-clamp-1 px-2">{data?.subtitle}</p>
+                <p className="text-body line-clamp-1 px-2">{data?.subtitle}</p>
             </div>
-            <Link href={`/blog/${data?.slug}`} class="card-button">
+            <Link href={`/blog/${data?.slug}`} className="card-button">
                 More info
             </Link>
         </div>
@@ -86,7 +86,7 @@ const BlogsPage = async () => {
                 <div className="flex justify-center gap-8 md:gap-32 lg:gap-12 flex-wrap">
                     {blogs?.data.length > 0 ? (
                         blogs?.data.map(blog => (
-                            <Card data={blog} index={blog?.id} />
+                            <Card key={blog?.id} data={blog} index={blog?.id} />
                         ))
                     ) : (
                         <p className="text-center">No Blog Yet!</p>

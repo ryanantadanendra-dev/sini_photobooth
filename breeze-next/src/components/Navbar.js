@@ -6,8 +6,7 @@ import { useIsMobile } from '@/hooks/isMobile'
 import Link from 'next/link'
 import { useState, useCallback, useEffect } from 'react'
 import Hamburger from './Hamburger'
-import { useParams, useRouter } from 'next/navigation'
-import getTypes from '@/lib/getType'
+import { useRouter } from 'next/navigation'
 import { useType } from '@/hooks/type'
 import NavLink from './NavLink'
 import { usePathname } from 'next/navigation'
@@ -98,14 +97,6 @@ const Navbar = () => {
             router.push(`/${page}/${slug}`)
         },
         [router],
-    )
-
-    const handleServiceClick = useCallback(
-        service => {
-            goToSection('services', slugify(service))
-            setIsDesktopMenuOpen(false)
-        },
-        [goToSection],
     )
 
     const toggleDesktopMenu = useCallback(() => {
@@ -250,7 +241,6 @@ const Navbar = () => {
                 isOpen={isOpen}
                 setIsOpen={setIsOpen}
                 goToSection={goToSection}
-                slugify={slugify}
             />
         </nav>
     )

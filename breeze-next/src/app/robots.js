@@ -1,8 +1,5 @@
-import { userAgent } from 'next/server'
-import sitemap from './sitemap'
-
 export default function robots() {
-    const baseUrl = 'https://siniphotobooth.com'
+    const baseUrl = 'https://sini-photobooth.vercel.app/'
 
     return {
         rules: [
