@@ -8,6 +8,8 @@ import { useState } from 'react'
 import Form from '@/components/Form'
 import Swal from 'sweetalert2'
 
+export const dynamic = 'force-dynamic'
+
 const PortfoliosPage = () => {
     const { portfolios, add, deleteData } = usePortfolio()
     const [isOpen, setIsOpen] = useState(false)

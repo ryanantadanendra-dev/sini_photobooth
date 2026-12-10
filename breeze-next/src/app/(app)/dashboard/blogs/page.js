@@ -8,6 +8,8 @@ import { useState } from 'react'
 import Modal from '@/components/Modal'
 import Form from '@/components/Form'
 
+export const dynamic = 'force-dynamic'
+
 const BlogsPage = () => {
     const { blogs, add, deleteData } = useBlog()
     const [isOpen, setIsOpen] = useState(false)

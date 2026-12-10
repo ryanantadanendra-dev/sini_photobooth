@@ -4,6 +4,8 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import IgVideo from '@/components/IgVIdeo'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({ params }) {
     const typesPromise = getTypes()
     const { types } = await typesPromise

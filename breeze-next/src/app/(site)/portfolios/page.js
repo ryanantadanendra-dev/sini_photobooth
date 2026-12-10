@@ -2,6 +2,8 @@ import Hero from '@/components/Hero'
 import PortfolioImage from '@/components/PortfolioImage'
 import getPortfolios from '@/lib/getPortfolios'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = {
     title: 'Portofolio Jasa Kami - Oour Service Portfolios | Sini Photobooth',
     description:

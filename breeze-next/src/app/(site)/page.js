@@ -7,6 +7,8 @@ import Popup from '@/components/Popup'
 import getPopup from '@/lib/getPopup'
 import StyledLink from '@/components/StyledLink'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = {
     title: 'Sewa Photobooth Bali — Premium Photo Booth Rental | Sini Photobooth',
     description:

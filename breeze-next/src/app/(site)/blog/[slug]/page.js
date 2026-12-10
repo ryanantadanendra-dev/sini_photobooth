@@ -1,6 +1,8 @@
 import { getBlogs } from '@/lib/useBlogs'
 import Image from 'next/image'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateMetadata({ params }) {
     const { blogs } = await getBlogs()
     const blog = blogs?.data.find(b => b.slug === params.slug)

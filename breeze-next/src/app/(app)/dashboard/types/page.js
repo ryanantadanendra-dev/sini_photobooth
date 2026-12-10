@@ -6,6 +6,8 @@ import Table from '@/components/Table'
 import Modal from '@/components/Modal'
 import Swal from 'sweetalert2'
 
+export const dynamic = 'force-dynamic'
+
 const TypesPage = () => {
     const { types, add, deleteData, deleteImage } = useType()
     const [isOpen, setIsOpen] = useState(false)

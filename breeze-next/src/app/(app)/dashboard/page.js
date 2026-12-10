@@ -6,6 +6,8 @@ import { usePortfolio } from '@/hooks/portfolio'
 import { useType } from '@/hooks/type'
 import Link from 'next/link'
 
+export const dynamic = 'force-dynamic'
+
 const Card = ({ title, icon, amount, link }) => {
     return (
         <Link

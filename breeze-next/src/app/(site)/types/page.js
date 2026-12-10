@@ -6,6 +6,8 @@ import CTA from '@/components/CTA'
 import Divider from '@/components/Divider'
 import StyledLink from '@/components/StyledLink'
 
+export const dynamic = 'force-dynamic'
+
 export const metadata = {
     title: 'Jenis Photobooth Kami - Photobooth Types | Sini Photobooth',
     description:

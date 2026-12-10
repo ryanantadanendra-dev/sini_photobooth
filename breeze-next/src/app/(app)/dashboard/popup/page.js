@@ -8,6 +8,8 @@ import Modal from '@/components/Modal'
 import Form from '@/components/Form'
 import Swal from 'sweetalert2'
 
+export const dynamic = 'force-dynamic'
+
 const PopupPage = () => {
     const { popup, edit } = usePopup()
     const [isOpen, setIsOpen] = useState(false)
