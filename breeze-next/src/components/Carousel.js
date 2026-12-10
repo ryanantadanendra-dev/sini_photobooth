@@ -8,7 +8,7 @@ import Autoplay from 'embla-carousel-autoplay'
 import Image from 'next/image'
 
 const EmblaCarousel = ({ options, datas }) => {
-    const [selectedIndex, setSelectedIndex] = useState(0)
+    // const [selectedIndex, setSelectedIndex] = useState(0)
 
     // Memoize plugin instances to prevent recreation on every render
     const plugins = useMemo(
@@ -20,7 +20,7 @@ const EmblaCarousel = ({ options, datas }) => {
 
     const onSelect = useCallback(() => {
         if (!emblaApi) return
-        setSelectedIndex(emblaApi.selectedScrollSnap())
+        // setSelectedIndex(emblaApi.selectedScrollSnap())
     }, [emblaApi])
 
     useEffect(() => {

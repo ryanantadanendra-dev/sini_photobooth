@@ -11,16 +11,6 @@ import { useType } from '@/hooks/type'
 import NavLink from './NavLink'
 import { usePathname } from 'next/navigation'
 
-function slugify(text) {
-    return text
-        .toLowerCase()
-        .trim()
-        .replace(/&/g, 'and')
-        .replace(/[^\w\s-]/g, '')
-        .replace(/\s+/g, '-')
-        .replace(/-+/g, '-')
-}
-
 // Menu icon component
 const MenuIcon = ({ onClick }) => (
     <button

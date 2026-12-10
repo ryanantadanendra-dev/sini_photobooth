@@ -49,14 +49,6 @@ const ServicePage = async ({ params }) => {
     const { types } = await typesPromise
     const type = types?.data.find(t => t.slug === slug)
 
-    const SPAN_PATTERN = [
-        'md:col-span-2 md:row-span-2 ',
-        'md:col-span-1 md:row-span-1 ',
-        'md:col-span-1 md:row-span-1 ',
-        'md:col-span-1 md:row-span-1',
-        'col-span-2 md:row-span-1',
-    ]
-
     return (
         <>
             <header>
