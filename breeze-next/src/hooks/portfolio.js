@@ -1,4 +1,5 @@
 import axios from '@/lib/axios'
+import { fetchList } from '@/lib/safeFetch'
 import useSWR from 'swr'
 
 export const usePortfolio = () => {
@@ -6,13 +7,7 @@ export const usePortfolio = () => {
 
     const { data: portfolios, mutate } = useSWR(
         'api/dashboard/portfolios',
-        () =>
-            axios
-                .get('api/dashboard/portfolios')
-                .then(res => res.data)
-                .catch(error => {
-                    if (error.response.status !== 409) throw error
-                }),
+        () => fetchList('/api/dashboard/portfolios'),
     )
 
     const add = async formData => {

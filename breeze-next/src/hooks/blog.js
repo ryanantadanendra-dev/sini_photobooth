@@ -1,18 +1,12 @@
 import axios from '@/lib/axios'
+import { fetchList } from '@/lib/safeFetch'
 import useSWR from 'swr'
 
 export const useBlog = () => {
     const csrf = () => axios.get('/sanctum/csrf-cookie')
 
-    const { data: blogs, mutate } = useSWR(
-        '/api/dashboard/blogs',
-        async () =>
-            await axios
-                .get('/api/dashboard/blogs')
-                .then(res => res.data)
-                .catch(error => {
-                    if (error.response.status !== 409) throw error
-                }),
+    const { data: blogs, mutate } = useSWR('/api/dashboard/blogs', () =>
+        fetchList('/api/dashboard/blogs'),
     )
 
     const add = async formData => {

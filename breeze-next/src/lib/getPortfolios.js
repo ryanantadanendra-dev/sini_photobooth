@@ -1,9 +1,5 @@
-import axios from './axios'
+import { fetchList } from './safeFetch'
 
 export default async function getPortfolios() {
-    const res = await axios.get('/api/dashboard/portfolios')
-
-    return {
-        portfolios: res.data,
-    }
+    return { portfolios: await fetchList('/api/dashboard/portfolios') }
 }

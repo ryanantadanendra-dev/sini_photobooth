@@ -1,18 +1,12 @@
 import useSWR from 'swr'
 import axios from '@/lib/axios'
+import { fetchItem } from '@/lib/safeFetch'
 
 export const usePopup = () => {
     const csrf = () => axios.get('/sanctum/csrf-cookie')
 
-    const { data: popup, mutate } = useSWR(
-        'api/dashboard/popup',
-        async () =>
-            await axios
-                .get('api/dashboard/popup')
-                .then(res => res.data)
-                .catch(error => {
-                    if (error.response.status !== 409) throw error
-                }),
+    const { data: popup, mutate } = useSWR('api/dashboard/popup', () =>
+        fetchItem('/api/dashboard/popup'),
     )
 
     const edit = async (id, formData) => {

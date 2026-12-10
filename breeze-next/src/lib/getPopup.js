@@ -1,9 +1,5 @@
-import axios from './axios'
+import { fetchItem } from './safeFetch'
 
 export default async function getPopup() {
-    const res = await axios.get('api/dashboard/popup')
-
-    return {
-        popup: res.data,
-    }
+    return { popup: await fetchItem('/api/dashboard/popup') }
 }

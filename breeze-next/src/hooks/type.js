@@ -2,6 +2,7 @@
 
 import useSWR from 'swr'
 import axios from '@/lib/axios'
+import { fetchList } from '@/lib/safeFetch'
 import { useCallback } from 'react'
 
 export const useType = () => {
@@ -10,12 +11,7 @@ export const useType = () => {
     }, [])
 
     const { data: types, mutate } = useSWR('/api/dashboard/types', () =>
-        axios
-            .get('/api/dashboard/types')
-            .then(res => res.data)
-            .catch(error => {
-                if (error.response.status !== 409) throw error
-            }),
+        fetchList('/api/dashboard/types'),
     )
 
     const add = async formData => {

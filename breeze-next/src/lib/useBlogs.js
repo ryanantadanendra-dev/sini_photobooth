@@ -1,9 +1,5 @@
-import axios from './axios'
+import { fetchList } from './safeFetch'
 
 export async function getBlogs() {
-    const res = await axios.get('/api/dashboard/blogs')
-
-    return {
-        blogs: res.data,
-    }
+    return { blogs: await fetchList('/api/dashboard/blogs') }
 }

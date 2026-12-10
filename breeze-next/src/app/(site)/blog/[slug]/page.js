@@ -1,5 +1,6 @@
 import { getBlogs } from '@/lib/useBlogs'
 import Image from 'next/image'
+import { notFound } from 'next/navigation'
 
 export const dynamic = 'force-dynamic'
 
@@ -8,7 +9,7 @@ export async function generateMetadata({ params }) {
     const blog = blogs?.data.find(b => b.slug === params.slug)
     const imageUrl = blog?.image
         ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${blog?.image}`
-        : `https://siniphotobooth.com/public/Assets/Logo.png`
+        : `https://sini-photobooth.vercel.app//public/Assets/Logo.png`
 
     if (!blog) return { title: 'Not found' }
 
@@ -43,6 +44,8 @@ const BlogPage = async ({ params }) => {
     const { slug } = params
     const { blogs } = await getBlogs()
     const blog = blogs?.data.find(b => b.slug == slug)
+
+    if (!blog) notFound()
 
     const formatedDate = new Date(blog?.created_at).toLocaleDateString(
         'en-US',

@@ -7,12 +7,14 @@ const Popup = ({ popup }) => {
     const [isVisible, setIsVisible] = useState(false)
 
     useEffect(() => {
+        if (!popup?.data?.image) return
+
         const timer = setTimeout(() => {
             setIsVisible(true)
         }, 2000)
 
         return () => clearTimeout(timer)
-    }, [])
+    }, [popup])
 
     useEffect(() => {
         if (isVisible) {
@@ -21,6 +23,8 @@ const Popup = ({ popup }) => {
             document.documentElement.style.overflowY = ''
         }
     }, [isVisible])
+
+    if (!popup?.data?.image) return null
 
     return (
         <>
@@ -41,7 +45,7 @@ const Popup = ({ popup }) => {
                     </svg>
                 </button>
                 <Image
-                    src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${popup?.data.image}`}
+                    src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${popup.data.image}`}
                     alt="Popup Image"
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
